@@ -16,15 +16,10 @@ public class Main {
             System.out.println("コンピュータの手: " + computerHand.getLabel());
 
             JankenResult result = jankenService.judge(userHand, computerHand);  // judge()メソッドにuserHandとcomputerHandを渡して呼び出し、戻り値(勝敗結果)をresult変数に入れる
-
+            System.out.println(result.getMessage()); // 勝敗結果を表示
             if (result == JankenResult.DRAW) {
-                System.out.println("あいこです。もう一度！");
                 System.out.println();
-            } else if (result == JankenResult.WIN) {
-                System.out.println("あなたの勝ち！");
-                break;
             } else {
-                System.out.println("あなたの負け・・・");
                 break;
             }
         }
